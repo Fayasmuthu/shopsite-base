@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Products</h2>
+<div class="grid">
+  {% for p in products %}
+  <div class="card">
+    <h3><a href="{% url 'catalog:product_detail' slug=p.slug %}">{{ p.name }}</a></h3>
+    <p>₹{{ p.price }}</p>
+    <form method="post" action="{% url 'orders:add_to_cart' product_id=p.id %}">
+      {% csrf_token %}
+      <button type="submit">Add to cart</button>
+    </form>
+  </div>
+  {% empty %}
+  <p>No products yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

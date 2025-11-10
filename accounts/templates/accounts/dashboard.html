@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard ({{ role }})</h2>
+<ul>
+  {% if user.role == 'CUSTOMER' or user.is_superuser %}
+    <li><a href="{% url 'orders:checkout' %}">Checkout</a></li>
+  {% endif %}
+  {% if user.role == 'PARTNER' or user.is_superuser %}
+    <li><a href="{% url 'orders:partner_dashboard' %}">Partner Dashboard</a></li>
+  {% endif %}
+  {% if user.role == 'DELIVERY' or user.is_superuser %}
+    <li><a href="{% url 'orders:delivery_dashboard' %}">Delivery Dashboard</a></li>
+  {% endif %}
+</ul>
+{% endblock %}

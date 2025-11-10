@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Cart</h2>
+<table>
+  <tr><th>Product</th><th>Qty</th><th>Subtotal</th></tr>
+  {% for it in items %}
+  <tr>
+    <td>{{ it.product.name }}</td>
+    <td>{{ it.qty }}</td>
+    <td>₹{{ it.subtotal }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p><strong>Total: ₹{{ total }}</strong></p>
+<p><a href="{% url 'orders:checkout' %}">Proceed to Checkout</a></p>
+{% endblock %}

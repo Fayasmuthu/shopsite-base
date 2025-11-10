@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Checkout</h2>
+<form method="post">{% csrf_token %}
+  <p><label>Delivery Address<br>
+  <input type="text" name="address" style="width:100%"></label></p>
+  <button type="submit">Place Order (COD)</button>
+</form>
+{% endblock %}

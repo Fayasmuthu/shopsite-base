@@ -1,0 +1,10 @@
+body { font-family: system-ui, Arial, sans-serif; margin: 0; padding: 0 16px; }
+header { display:flex; justify-content:space-between; align-items:center; padding: 10px 0; border-bottom:1px solid #eee; }
+nav a { margin-right: 10px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.card { border:1px solid #eee; padding: 10px; border-radius: 8px; }
+.msg { padding:8px; border-radius:6px; margin: 8px 0; }
+.msg.success { background:#e6ffed; }
+table { width:100%; border-collapse: collapse; }
+th, td { border:1px solid #ddd; padding:8px; }
+main { max-width: 980px; margin: 0 auto; padding: 16px 0 64px; }

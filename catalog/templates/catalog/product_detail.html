@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ product.name }}</h2>
+<p>{{ product.description }}</p>
+<p><strong>₹{{ product.price }}</strong></p>
+<form method="post" action="{% url 'orders:add_to_cart' product_id=product.id %}">
+  {% csrf_token %}
+  <button type="submit">Add to cart</button>
+</form>
+{% endblock %}
